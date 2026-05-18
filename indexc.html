@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>رسالة حب</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#1b0000,#400000,#120000);
+    overflow:hidden;
+    font-family:'Cairo',sans-serif;
+}
+
+/* نجوم خفيفة بالخلفية */
+body::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background-image:
+    radial-gradient(white 1px, transparent 1px);
+    background-size:40px 40px;
+    opacity:0.15;
+}
+
+/* الظرف */
+.envelope{
+    position:relative;
+    width:320px;
+    height:220px;
+    cursor:pointer;
+    transition:1s;
+    z-index:5;
+}
+
+.base{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:linear-gradient(145deg,#8b0000,#c40000);
+    border-radius:0 0 20px 20px;
+    box-shadow:
+    0 15px 40px rgba(0,0,0,0.6),
+    inset 0 0 20px rgba(255,255,255,0.15);
+}
+
+/* غطاء الظرف */
+.flap{
+    position:absolute;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    clip-path:polygon(0 0,50% 55%,100% 0);
+    background:linear-gradient(145deg,#ff1a1a,#7a0000);
+    transform-origin:top;
+    transition:1s;
+    z-index:6;
+}
+
+/* الشمع */
+.seal{
+    position:absolute;
+    width:60px;
+    height:60px;
+    background:radial-gradient(circle,#ff4d4d,#990000);
+    border-radius:50%;
+    top:80px;
+    left:130px;
+    z-index:7;
+    box-shadow:0 0 20px rgba(255,0,0,0.5);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:22px;
+}
+
+/* الرسالة */
+.letter{
+    position:absolute;
+    width:90%;
+    height:190px;
+    background:linear-gradient(to bottom,#fffdf5,#fff2d9);
+    left:5%;
+    top:20px;
+    border-radius:18px;
+    padding:25px;
+    text-align:center;
+    transform:translateY(40px);
+    opacity:0;
+    transition:1s;
+    z-index:2;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* المهرج */
+.clown{
+    font-size:75px;
+    margin-bottom:10px;
+    animation:bounce 1s infinite alternate;
+}
+
+@keyframes bounce{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-10px);
+    }
+}
+
+.message{
+    color:#6b0000;
+    font-size:22px;
+    line-height:1.9;
+    font-weight:bold;
+}
+
+.signature{
+    margin-top:15px;
+    font-size:32px;
+    color:#b30000;
+    font-family:'Great Vibes',cursive;
+}
+
+/* عند الفتح */
+.envelope.open .flap{
+    transform:rotateX(180deg);
+}
+
+.envelope.open .letter{
+    transform:translateY(-120px);
+    opacity:1;
+}
+
+.open-text{
+    position:absolute;
+    bottom:40px;
+    color:white;
+    font-size:18px;
+    letter-spacing:2px;
+    opacity:0.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="envelope" onclick="openLetter()">
+
+    <div class="letter">
+        <div class="clown">🤡</div>
+
+        <div class="message">
+            إلى الشخص الذي سرق قلبي...<br>
+            حتى وإن تجاهلتني،<br>
+            سيبقى بداخلي شيء يبتسم لك دائماً ❤️
+        </div>
+
+        <div class="signature">
+            Yours Forever
+        </div>
+    </div>
+
+    <div class="base"></div>
+    <div class="flap"></div>
+
+    <div class="seal">❤</div>
+
+</div>
+
+<div class="open-text">
+    اضغط على الظرف ❤️
+</div>
+
+<script>
+function openLetter(){
+    document.querySelector('.envelope').classList.toggle('open');
+}
+</script>
+
+</body>
+</html>
